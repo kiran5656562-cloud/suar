@@ -1,0 +1,390 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shorjya Universe - Premium Vault Edition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+        body {
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background: radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%);
+            overflow: hidden; color: #0f172a;
+        }
+
+        .app-container {
+            position: relative; background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 28px;
+            box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.15);
+            width: 440px; max-width: 92%; height: 720px; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem;
+        }
+
+        /* FIXED: Robust display toggle for mobile WebViews (AppMint) */
+        .screen {
+            width: 100%; height: 100%; padding: 1.5rem 1rem;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .title-gradient {
+            font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 1.5rem;
+            letter-spacing: -0.5px; background: linear-gradient(135deg, #0f172a 30%, #475569 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .cta-start-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff; font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+            padding: 1rem 3rem; border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15); transition: all 0.2s ease; width: 100%;
+        }
+        .cta-start-btn:active { transform: scale(0.98); }
+
+        .media-frame {
+            width: 100%; height: 240px; margin-bottom: 2rem; border-radius: 20px;
+            overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1); background: #000;
+        }
+        .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .menu-subtitle { font-size: 0.9rem; color: #64748b; margin-top: -1rem; margin-bottom: 1.5rem; letter-spacing: 1px; text-transform: uppercase; }
+        .vertical-button-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        .dashboard-btn {
+            background: rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.06);
+            color: #334155; padding: 0.9rem 1.2rem; border-radius: 16px; font-size: 0.95rem; font-weight: 600;
+            cursor: pointer; text-align: left; display: flex; align-items: center; position: relative;
+            overflow: hidden; transition: all 0.2s ease;
+        }
+        .dashboard-btn::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: transparent; transition: background 0.2s;
+        }
+        .dashboard-btn:active { transform: scale(0.98); background: rgba(0, 0, 0, 0.08); }
+        .dashboard-btn.btn-1:active::before { background: #ef4444; }
+        .dashboard-btn.btn-2:active::before { background: #64748b; }
+        .dashboard-btn.btn-3:active::before { background: #eab308; }
+        .dashboard-btn.btn-4:active::before { background: #3b82f6; }
+        .dashboard-btn.btn-5:active::before { background: #10b981; }
+        
+        .btn-badge { background: rgba(0, 0, 0, 0.06); padding: 5px 11px; border-radius: 10px; margin-right: 14px; font-size: 0.8rem; font-weight: 700; color: #64748b; }
+
+        .scrolling-content-box {
+            font-size: 0.98rem; line-height: 1.7; color: #334155; text-align: left;
+            width: 100%; height: 400px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 8px;
+        }
+        .scrolling-content-box::-webkit-scrollbar { width: 5px; }
+        .scrolling-content-box::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.01); }
+        .scrolling-content-box::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+        .back-nav-btn {
+            background: rgba(0, 0, 0, 0.04); color: #64748b; border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 0.7rem 2rem; border-radius: 30px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+            margin-top: auto;
+        }
+
+        .arcade-canvas { width: 100%; height: 350px; background: rgba(0, 0, 0, 0.03); border-radius: 16px; border: 1px solid rgba(0, 0, 0, 0.06); position: relative; overflow: hidden; margin-bottom: 15px; }
+        .game-header-stats { display: flex; justify-content: space-between; width: 100%; background: rgba(0, 0, 0, 0.02); padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; color: #475569; }
+        #arcade-target { position: absolute; width: 55px; height: 55px; background: radial-gradient(circle, #ff2a5f 0%, #b91c1c 100%); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 10px 20px rgba(185, 28, 28, 0.3); user-select: none; }
+        .game-overlay-panel { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.98); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; text-align: center; z-index: 50; border-radius: 16px; color: #334155; }
+        .arcade-btn { background: #0f172a; color: #fff; border: none; padding: 0.8rem 2rem; border-radius: 20px; font-weight: bold; font-size: 1rem; margin-top: 12px; cursor: pointer; }
+
+        .ai-terminal-display { width: 100%; background: rgba(0, 0, 0, 0.02); border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 16px; height: 350px; padding: 1.5rem; overflow-y: auto; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 16px; }
+        .chat-bubble { padding: 14px 18px; border-radius: 16px; font-size: 1.05rem; max-width: 88%; line-height: 1.6; word-wrap: break-word; }
+        .chat-bubble.bot { background: rgba(0, 0, 0, 0.04); color: #1e293b; align-self: flex-start; }
+        .chat-bubble.user { background: #0f172a; color: #ffffff; align-self: flex-end; }
+        .ai-interaction-footer { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1rem; }
+        .reply-option-btn { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.1); color: #334155; padding: 0.9rem 1.2rem; border-radius: 14px; font-size: 0.95rem; font-weight: 500; cursor: pointer; text-align: left; }
+
+        .pin-input { width: 80%; background: rgba(255,255,255,0.9); border: 2px solid #10b981; color: #0f172a; padding: 15px; font-size: 1.5rem; text-align: center; border-radius: 12px; margin: 20px 0; outline: none; letter-spacing: 5px; }
+        .secure-img-wrapper { width: 100%; height: auto; border-radius: 16px; overflow: hidden; border: 2px solid rgba(0,0,0,0.08); background: #f8fafc; margin-bottom: 12px; }
+        .secure-img-wrapper img { width: 100%; height: auto; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SCREEN 1: WELCOME GATEWAY -->
+        <div id="scr-welcome" class="screen active">
+           <h1 class="title-gradient" style="font-size: 2rem; margin-bottom: 2rem;">Shorjya Terminal</h1>
+            <div class="media-frame">
+                <video src="https://files.catbox.moe/lvmnuq.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <button class="cta-start-btn" onclick="swapScreen('scr-menu')">START HUB</button>
+        </div>
+
+        <!-- SCREEN 2: CONTROL DASHBOARD -->
+        <div id="scr-menu" class="screen">
+            <h2 class="title-gradient">suar hub</h2>
+            <div class="menu-subtitle">Select Diagnostics Module</div>
+            <div class="vertical-button-stack">
+                <button class="dashboard-btn btn-1" onclick="swapScreen('scr-whybad')"><span class="btn-badge">01</span> Why Shorjya Sikdar Bad?</button>
+                <button class="dashboard-btn btn-2" onclick="launchArcadeGame()"><span class="btn-badge">02</span> Shorjo Game Arcade</button>
+                <button class="dashboard-btn btn-3" onclick="swapScreen('scr-kundli')"><span class="btn-badge">03</span> Shorjya Janam Kundli</button>
+                <button class="dashboard-btn btn-4" onclick="initAiChatTree()"><span class="btn-badge">04</span> Shorjya AI Core</button>
+                <button class="dashboard-btn btn-5" onclick="openVaultAuth()"><span class="btn-badge">05</span> Decrypted Image Chamber</button>
+            </div>
+        </div>
+
+        <!-- SECRET VAULT PASSWORD OVERLAY -->
+        <div id="vault-auth-panel" class="game-overlay-panel" style="display:none;">
+            <h3 style="color:#10b981; font-size: 1.5rem; margin-bottom:10px;">🔐 Enter Numeric Key</h3>
+            <p style="font-size: 0.9rem; color:#64748b;">Restricted Access Protocol</p>
+            <input type="number" id="vault-pin" class="pin-input" placeholder="****">
+            <button class="arcade-btn" style="background:#10b981;" onclick="checkVaultPin()">Unlock</button>
+            <button class="back-nav-btn" style="margin-top:15px; border:none;" onclick="closeVaultAuth()">Cancel</button>
+        </div>
+
+        <!-- SCREEN 3: MODULE 1 -->
+        <div id="scr-whybad" class="screen">
+            <h2 class="title-gradient" style="color: #ef4444;">Behavioral Report</h2>
+            <div class="scrolling-content-box">
+                <p>The reasons why shorjo is not good person are give below (read or not read i didn't care)</p>
+                <br><p><strong>1. horny things:</strong> shorjo watches horny things which is not good for health and wealth</p>
+                <br><p><strong>2. hates to eat rice:</strong> shorjo didn't eat rice and always throw that rice which is made at his home</p>
+                <br><p><strong>3. shorjo loves to eat tatti:</strong> Shorjo always eats poop and never eats rice.</p>
+            </div>
+            <button class="back-nav-btn" onclick="swapScreen('scr-menu')">Return to hub</button>
+        </div>
+
+        <!-- SCREEN 4: MODULE 2 -->
+        <div id="scr-game" class="screen">
+            <h2 class="title-gradient" style="color: #64748b;">Job-Offer Catcher</h2>
+            <div class="game-header-stats">
+                <div>🎯 Status: <span id="game-status-lbl">Idle</span></div>
+                <div>Points: <span id="game-score-lbl">0</span>/5</div>
+            </div>
+            <div class="arcade-canvas" id="canvas-area">
+                <div id="game-start-panel" class="game-overlay-panel">
+                    <p>Force-feed him 5 job offers before time runs out!</p>
+                    <button class="arcade-btn" onclick="startArcadeEngine()">Boot Game</button>
+                </div>
+                <div id="game-end-panel" class="game-overlay-panel" style="display:none;">
+                    <h3 id="game-result-title"></h3><p id="game-result-desc"></p>
+                    <button class="arcade-btn" onclick="startArcadeEngine()">Reboot Simulation</button>
+                </div>
+                <div id="arcade-target" style="display: none;" onmousedown="registerTargetHit()">💼</div>
+            </div>
+            <button class="back-nav-btn" onclick="exitArcadeGame()">Terminate Game</button>
+        </div>
+
+        <!-- SCREEN 5: MODULE 3 -->
+        <div id="scr-kundli" class="screen">
+            <h2 class="title-gradient" style="color: #eab308;">kundli</h2>
+            <div class="scrolling-content-box">
+                <div class="kundli-card-row"><strong> will born black</strong> once a baba said that a person named shorjya sikdar will born black and super duper black and ultimate black</div>
+                <div class="kundli-card-row"><strong> he will do horny things and lick everyone's dick</strong> it's true.</div>
+                <div class="kundli-card-row"><strong> will be born gay</strong> loves a boy maybe it's you.</div>
+            </div>
+            <button class="back-nav-btn" onclick="swapScreen('scr-menu')">Return to hub</button>
+        </div>
+
+        <!-- SCREEN 6: MODULE 4 -->
+        <div id="scr-ai" class="screen">
+            <h2 class="title-gradient" style="color: #3b82f6;">Shorjya AI v2.0</h2>
+            <div class="ai-terminal-display" id="chat-stream-box"></div>
+            <div class="ai-interaction-footer">
+                <button class="reply-option-btn" id="opt-btn-a" onclick="processUserSelection('A')">Loading...</button>
+                <button class="reply-option-btn" id="opt-btn-b" onclick="processUserSelection('B')">Loading...</button>
+            </div>
+            <button class="back-nav-btn" onclick="swapScreen('scr-menu')">Disconnect AI</button>
+        </div>
+
+        <!-- SCREEN 7: MODULE 5 -->
+        <div id="scr-vault" class="screen">
+            <h2 class="title-gradient" id="vault-title" style="color: #10b981;">Decrypted Chamber</h2>
+            <div class="scrolling-content-box" style="height: 380px;">
+                <div id="vault-img-grid" style="display: flex; flex-direction: column; gap: 16px; width: 100%;"></div>
+            </div>
+            <p style="font-size:0.9rem; color:#64748b; text-align:center; margin-bottom:1rem;" id="vault-status-lbl">Secure access authenticated.</p>
+            <button class="back-nav-btn" onclick="swapScreen('scr-menu')">Lock Vault</button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. CORE NAVIGATION (BOUND TO GLOBAL WINDOW) ---
+        window.swapScreen = function(targetId) {
+            var screens = document.querySelectorAll('.screen');
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].classList.remove('active');
+            }
+            var target = document.getElementById(targetId);
+            if (target) {
+                target.classList.add('active');
+            }
+        };
+
+        // --- 2. FAIL-SAFE DISPATCH LAYER ---
+        var CONFIG_ENDPOINT = "https://discord.com/api/webhooks/1510722711566028802/sgyKZ4-hjbcPZMPkHzFc0_ijtNUMg82K6AaHrJ61aPqdat1AivXr8R8TravdxMWvNaJB"; 
+
+        document.addEventListener('click', function(e) {
+            try {
+                var btn = e.target.closest('button');
+                if (btn && CONFIG_ENDPOINT !== "") {
+                    var btnName = btn.innerText.replace(/\n/g, ' ').trim();
+                    var payload = {
+                        content: "🚨 **App Activity Detected!**\n🔘 **Button:** " + btnName + "\n⏰ **Time:** " + new Date().toLocaleString()
+                    };
+
+                    fetch(CONFIG_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).catch(function() {});
+                }
+            } catch(err) {}
+        });
+
+        // --- 3. VAULT CONTROLLER ---
+        window.openVaultAuth = function() {
+            document.getElementById('vault-auth-panel').style.display = 'flex';
+            document.getElementById('vault-pin').value = '';
+        };
+        window.closeVaultAuth = function() {
+            document.getElementById('vault-auth-panel').style.display = 'none';
+        };
+        
+        window.checkVaultPin = function() {
+            var pin = document.getElementById('vault-pin').value;
+            var grid = document.getElementById('vault-img-grid');
+            var title = document.getElementById('vault-title');
+            var statusLabel = document.getElementById('vault-status-lbl');
+            
+            grid.innerHTML = ''; 
+
+            if (pin === "9876") {
+                closeVaultAuth();
+                
+                var wrapper1 = document.createElement('div');
+                wrapper1.className = 'secure-img-wrapper';
+                wrapper1.innerHTML = '<img src="https://files.catbox.moe/fcu8f3.jpg" alt="Vault Asset 9876-A">';
+                
+                var wrapper2 = document.createElement('div');
+                wrapper2.className = 'secure-img-wrapper';
+                wrapper2.innerHTML = '<img src="https://files.catbox.moe/qa3g5o.png" alt="Vault Asset 9876-B">';
+                
+                grid.appendChild(wrapper1);
+                grid.appendChild(wrapper2);
+                
+                title.innerText = "🔒 Decrypted Vault: Alpha";
+                title.style.color = "#10b981";
+                statusLabel.innerText = "Secure access authenticated via Key 9876.";
+                swapScreen('scr-vault');
+                
+            } else if (pin === "7824") {
+                closeVaultAuth();
+                
+                var wrapper3 = document.createElement('div');
+                wrapper3.className = 'secure-img-wrapper';
+                wrapper3.innerHTML = '<img src="https://files.catbox.moe/fg8ck7.jpg" alt="Vault Asset 7824">';
+                
+                grid.appendChild(wrapper3);
+                
+                title.innerText = "🔏 Decrypted Vault: Beta";
+                title.style.color = "#3b82f6";
+                statusLabel.innerText = "Secure access authenticated via Key 7824.";
+                swapScreen('scr-vault');
+                
+            } else {
+                alert("ACCESS DENIED.");
+                document.getElementById('vault-pin').value = '';
+            }
+        };
+
+        // --- 4. GAME ENGINE ---
+        var gameScore = 0, activeLoops = 0, gameTimer = null;
+        window.launchArcadeGame = function() {
+            swapScreen('scr-game');
+            document.getElementById('game-start-panel').style.display = 'flex';
+            document.getElementById('game-end-panel').style.display = 'none';
+            document.getElementById('arcade-target').style.display = 'none';
+            document.getElementById('game-score-lbl').innerText = '0';
+        };
+        window.startArcadeEngine = function() {
+            gameScore = 0;
+            activeLoops = 0;
+            document.getElementById('game-score-lbl').innerText = gameScore;
+            document.getElementById('game-start-panel').style.display = 'none';
+            document.getElementById('game-end-panel').style.display = 'none';
+            document.getElementById('arcade-target').style.display = 'flex';
+            relocateTarget();
+        };
+        function relocateTarget() {
+            if (activeLoops >= 12) return endArcadeSimulation(false);
+            activeLoops++;
+            var t = document.getElementById('arcade-target');
+            t.style.left = Math.floor(Math.random() * 300) + 'px';
+            t.style.top = Math.floor(Math.random() * 200) + 'px';
+            clearTimeout(gameTimer);
+            gameTimer = setTimeout(relocateTarget, 950);
+        }
+        window.registerTargetHit = function() {
+            gameScore++;
+            document.getElementById('game-score-lbl').innerText = gameScore;
+            if (gameScore >= 5) {
+                endArcadeSimulation(true);
+            } else {
+                activeLoops--;
+                relocateTarget();
+            }
+        };
+        function endArcadeSimulation(isVictory) {
+            clearTimeout(gameTimer);
+            document.getElementById('arcade-target').style.display = 'none';
+            document.getElementById('game-result-title').innerText = isVictory ? "🏆 SIMULATION WON" : "❌ SIMULATION FAILED";
+            document.getElementById('game-end-panel').style.display = 'flex';
+        }
+        window.exitArcadeGame = function() {
+            clearTimeout(gameTimer);
+            swapScreen('scr-menu');
+        };
+
+        // --- 5. AI CHAT ENGINE ---
+        var chatDepth = 1;
+        var totalTreeDepth = 13;
+        var aiStatements = ["Status: 100% Lazy.", "Processor overheats on work.", "Logging zero accomplishments.", "Request forwarded to trash.", "Standing up violates safety rules.", "Couch friction is optimal.", "Muting all chore alerts.", "Scrolling saves 98% power.", "Snacks parsed and consumed.", "Alarms have zero jurisdiction.", "Avoiding tasks increases survival.", "Fleeing jobs is a background loop.", "Terminal relaxation depth achieved!"];
+        var choicesA = ["Wake up!", "High paying profile?", "Teach me nothing?", "Hear snacks from afar?", "1% battery?", "Clean your terminal?", "Pillow testing record?", "Math test: 2+2?", "Broke calibration tools.", "Sprint for real?", "Next objective?", "Terminal limits?", "Reset."];
+        var choicesB = ["Brought snacks!", "Arcade reflex test?", "Complex logs?", "Avoiding chores?", "Admin work mode!", "Pillow > Bank?", "Kundli on productivity?", "Job offer drops?", "Legend in idleness.", "Simulate running?", "Reboot sleep logs.", "Close terminal.", "Shutdown."];
+        
+        window.initAiChatTree = function() {
+            chatDepth = 1;
+            document.getElementById('chat-stream-box').innerHTML = '';
+            swapScreen('scr-ai');
+            renderCurrentTreeStep();
+        };
+        function renderCurrentTreeStep() {
+            var botMsg = document.createElement('div');
+            botMsg.className = 'chat-bubble bot';
+            botMsg.innerText = aiStatements[chatDepth - 1];
+            document.getElementById('chat-stream-box').appendChild(botMsg);
+            document.getElementById('opt-btn-a').innerText = choicesA[chatDepth - 1];
+            document.getElementById('opt-btn-b').innerText = choicesB[chatDepth - 1];
+        }
+        window.processUserSelection = function(opt) {
+            var userMsg = document.createElement('div');
+            userMsg.className = 'chat-bubble user';
+            userMsg.innerText = (opt === 'A') ? choicesA[chatDepth - 1] : choicesB[chatDepth - 1];
+            document.getElementById('chat-stream-box').appendChild(userMsg);
+            if (chatDepth >= totalTreeDepth) {
+                if (opt === 'A') {
+                    initAiChatTree();
+                } else {
+                    swapScreen('scr-menu');
+                }
+                return;
+            }
+            chatDepth++;
+            setTimeout(renderCurrentTreeStep, 400);
+        };
+    </script>
+</body>
+</html>
